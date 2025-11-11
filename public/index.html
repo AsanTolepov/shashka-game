@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy Shashka</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Boshlang'ich ekran (Modal) -->
+    <div id="welcome-screen" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Shashka O'yiniga Xush Kelibsiz!</h2>
+            <p>O'yinchilar ma'lumotlarini kiriting:</p>
+            
+            <div class="player-setup">
+                <div class="player-input">
+                    <label for="player1-name">1-O'yinchi Ismi:</label>
+                    <input type="text" id="player1-name" placeholder="Ismingizni kiriting...">
+                </div>
+                <div class="player-input">
+                    <label for="player2-name">2-O'yinchi Ismi:</label>
+                    <input type="text" id="player2-name" placeholder="Ismingizni kiriting...">
+                </div>
+            </div>
+
+            <p>Rang tanlang (1-o'yinchi tanlaydi):</p>
+            <div class="color-selection">
+                <button id="choose-white" class="color-btn">Oq</button>
+                <button id="choose-black" class="color-btn">Qora</button>
+            </div>
+            
+            <button id="start-game-btn" disabled>O'yinni Boshlash</button>
+        </div>
+    </div>
+
+    <!-- O'yin maydoni -->
+    <div class="game-container" style="display: none;">
+        <div class="player-info top-player">
+            <span id="p2-name-display"></span>
+            <div id="p2-captures" class="captures"></div>
+        </div>
+
+        <div id="board"></div>
+
+        <div class="player-info bottom-player">
+            <span id="p1-name-display"></span>
+            <div id="p1-captures" class="captures"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
